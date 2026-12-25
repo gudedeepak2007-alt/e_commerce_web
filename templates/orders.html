@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Shop<span>Ease.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/orders">My Orders</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="orders-section">
+    <h1>My Orders 📦</h1>
+    <p>Track your shopping orders.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-header">
+                <div>
+                    <h3>Order #{{ order.id }}</h3>
+                    <p>{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+                </div>
+
+                <span class="order-status">{{ order.status }}</span>
+            </div>
+
+            <div class="order-products">
+                {% for item in order.items %}
+                <div class="order-product">
+                    <span>Product ID: {{ item.product_id }}</span>
+                    <span>Quantity: {{ item.quantity }}</span>
+                    <strong>₹{{ "%.2f"|format(item.price * item.quantity) }}</strong>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="order-total">
+                Total: ₹{{ "%.2f"|format(order.total_amount) }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-cart">
+            <span>📦</span>
+            <h2>No orders yet!</h2>
+            <p>Your orders will appear here after checkout.</p>
+            <a href="/" class="primary-button">Start Shopping</a>
+        </div>
+    {% endif %}
+</section>
+
+</body>
+</html>

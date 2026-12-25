@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Shop<span>Ease.</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="#products">Products</a>
+        <a href="/cart">Cart</a>
+        {% if current_user.is_authenticated %}
+            <a href="/orders">My Orders</a>
+            {% if current_user.role == 'admin' %}
+                <a href="/admin">Admin</a>
+            {% endif %}
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-button">Sign Up</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tagline">WELCOME TO SHOPEASE</span>
+        <h1>Discover Your<br>Next <span>Favorite</span> Thing.</h1>
+        <p>Explore amazing products, enjoy great deals and experience a smarter way to shop online.</p>
+        <a href="#products" class="primary-button">Explore Products →</a>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-circle">🛍️</div>
+        <span class="floating-item item-one">🎧</span>
+        <span class="floating-item item-two">⌚</span>
+        <span class="floating-item item-three">📱</span>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <span>🚚</span>
+        <div><h3>Fast Delivery</h3><p>Convenient shipping</p></div>
+    </div>
+    <div class="feature">
+        <span>🔒</span>
+        <div><h3>Secure Shopping</h3><p>Your data matters</p></div>
+    </div>
+    <div class="feature">
+        <span>⭐</span>
+        <div><h3>Quality Products</h3><p>Selected for you</p></div>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="tagline">OUR COLLECTION</span>
+            <h2>Explore Products</h2>
+        </div>
+        <p>Find something you'll love.</p>
+    </div>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                {% else %}
+                    <span>🛍️</span>
+                {% endif %}
+            </div>
+
+            <div class="product-info">
+                <span class="category">{{ product.category or 'General' }}</span>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description or 'Discover this amazing product.' }}</p>
+                <div class="product-bottom">
+                    <strong>₹{{ "%.2f"|format(product.price) }}</strong>
+                    <a href="{{ url_for('product_detail', product_id=product.id) }}">View →</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-products">
+            <span>📦</span>
+            <h3>Products coming soon!</h3>
+            <p>Our store is getting ready. Check back shortly.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<footer>
+    <h2>ShopEase.</h2>
+    <p>Your everyday shopping destination.</p>
+    <p class="copyright">© 2026 ShopEase. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

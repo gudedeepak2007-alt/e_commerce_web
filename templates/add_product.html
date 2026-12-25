@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">ShopEase Admin</div>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('admin') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="form-container">
+    <div class="form-card">
+        <h1>Add New Product</h1>
+        <p>Enter the product details below.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('add_product') }}">
+
+            <label>Product Name</label>
+            <input type="text" name="name" placeholder="Enter product name" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Enter product description" rows="4"></textarea>
+
+            <label>Category</label>
+            <input type="text" name="category" placeholder="Example: Electronics" required>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" min="0.01" step="0.01" placeholder="Enter price" required>
+
+            <label>Stock Quantity</label>
+            <input type="number" name="stock" min="0" placeholder="Enter stock quantity" required>
+
+            <label>Product Image URL</label>
+            <input type="url" name="image" placeholder="Paste image URL">
+
+            <button type="submit" class="btn">Add Product</button>
+
+        </form>
+
+        <a href="{{ url_for('admin') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</main>
+
+</body>
+</html>
